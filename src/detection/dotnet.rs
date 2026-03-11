@@ -47,11 +47,10 @@ fn has_dotnet_project_files(dir: &Path) -> bool {
     let extensions = ["csproj", "fsproj", "vbproj", "sln"];
     if let Ok(entries) = std::fs::read_dir(dir) {
         for entry in entries.flatten() {
-            if let Some(ext) = entry.path().extension() {
-                if extensions.contains(&ext.to_string_lossy().as_ref()) {
+            if let Some(ext) = entry.path().extension()
+                && extensions.contains(&ext.to_string_lossy().as_ref()) {
                     return true;
                 }
-            }
         }
     }
     false
